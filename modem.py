@@ -517,8 +517,8 @@ def do_decode(args):
 def main():
     ap = argparse.ArgumentParser(description="Send bytes as sound, speaker to microphone.")
     mode = ap.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--encode", action="store_true", help="stdin -> speaker")
-    mode.add_argument("--decode", action="store_true", help="microphone -> stdout")
+    mode.add_argument("-e", "--encode", action="store_true", help="stdin -> speaker")
+    mode.add_argument("-d", "--decode", action="store_true", help="microphone -> stdout")
     ap.add_argument("--wav", metavar="FILE", help="write/read a WAV file instead of using the sound card")
     ap.add_argument("--repeat", type=int, default=1, help="encode: send everything N times (default 1)")
     ap.add_argument("--robust", action="store_true",
