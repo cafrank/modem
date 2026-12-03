@@ -3,3 +3,4 @@ __pycache__/
 ios/ModemRx.xcodeproj/
 ios/build/
 .DS_Store
+ios/DerivedData/
