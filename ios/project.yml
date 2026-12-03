@@ -1,0 +1,40 @@
+# XcodeGen project description:  brew install xcodegen && xcodegen generate
+name: ModemRx
+options:
+  bundleIdPrefix: org.example.modem
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  OpenCV:
+    url: https://github.com/yeatse/opencv-spm.git
+    exactVersion: 4.13.0
+targets:
+  ModemRx:
+    type: application
+    platform: iOS
+    sources:
+      - path: ModemRx
+      - path: core
+        excludes:
+          - test_main.cpp
+    dependencies:
+      - package: OpenCV
+        product: OpenCV
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: ModemRx/ModemRx-Bridging-Header.h
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        HEADER_SEARCH_PATHS: $(SRCROOT)/core
+        TARGETED_DEVICE_FAMILY: "2"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_KEY_CFBundleDisplayName: Modem
+        INFOPLIST_KEY_NSCameraUsageDescription: Reads the data shown on the sender's screen.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Listens to the data played by the sender's speaker.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationLandscapeRight

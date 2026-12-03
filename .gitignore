@@ -1,2 +1,5 @@
 __pycache__/
 *.wav
+ios/ModemRx.xcodeproj/
+ios/build/
+.DS_Store
